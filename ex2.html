@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HTML5 Gym Membership Registration form">
+  <title>Gym Membership Registration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      color: #333;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { margin: 0; }
+
+    form { display: flex; flex-direction: column; gap: 20px; }
+    
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+    }
+    legend { font-weight: bold; }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+    label { margin-bottom: 6px; font-weight: 600; }
+    input, select, textarea, progress {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .inline-options { display: flex; gap: 15px; flex-wrap: wrap; }
+    .inline-options label { font-weight: normal; }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary { background: #28a745; color: white; }
+    .btn-secondary { background: #ccc; color: #000; }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gym Membership Registration</h1>
+      <p>Please complete all fields to register.</p>
+    </header>
+
+    <form action="response.html" method="post" enctype="multipart/form-data">
+      <!-- Personal Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="form-row">
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" required placeholder="Enter your first name" autofocus>
+        </div>
+        <div class="form-row">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" required placeholder="Enter your last name">
+        </div>
+        <div class="form-row">
+          <label for="dob">Date of Birth</label>
+          <input id="dob" name="dob" type="date" required>
+        </div>
+        <div class="form-row">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" required min="15" max="100">
+        </div>
+      </fieldset>
+
+      <!-- Contact Details -->
+      <fieldset>
+        <legend>Contact Details</legend>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="example@mail.com">
+        </div>
+        <div class="form-row">
+          <label for="phone">Mobile Number</label>
+          <input id="phone" name="phone" type="tel" required pattern="\d{10}" placeholder="10-digit number">
+        </div>
+        <div class="form-row">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="url" required placeholder="https://example.com">
+        </div>
+      </fieldset>
+
+      <!-- Membership Plan -->
+      <fieldset>
+        <legend>Membership Plan</legend>
+        <div class="form-row">
+          <div class="inline-options">
+            <label><input type="radio" name="plan" value="basic" required> Basic</label>
+            <label><input type="radio" name="plan" value="premium"> Premium</label>
+            <label><input type="radio" name="plan" value="pro"> Pro</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="sessions">Sessions per Week</label>
+          <input id="sessions" name="sessions" type="number" required min="1" max="14">
+        </div>
+        <div class="form-row">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required minlength="4" maxlength="18">
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="8">
+        </div>
+      </fieldset>
+
+      <!-- Preferences -->
+      <fieldset>
+        <legend>Fitness Interests</legend>
+        <div class="inline-options">
+          <label><input type="checkbox" name="amenities" value="strength" required> Strength</label>
+          <label><input type="checkbox" name="amenities" value="cardio"> Cardio</label>
+          <label><input type="checkbox" name="amenities" value="yoga"> Yoga</label>
+          <label><input type="checkbox" name="amenities" value="nutrition"> Nutrition</label>
+        </div>
+      </fieldset>
+
+      <!-- Additional Info -->
+      <fieldset>
+        <legend>Additional Information</legend>
+        <div class="form-row">
+          <label for="timeslot">Preferred Time Slot</label>
+          <select id="timeslot" name="timeslot" required>
+            <option value="" disabled selected>Select one</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+            <option>Late Night</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Any injuries or goals" required></textarea>
+        </div>
+        <div class="form-row">
+          <label for="medical">Upload Medical Certificate</label>
+          <input id="medical" name="medical" type="file" required>
+        </div>
+      </fieldset>
+
+      <!-- Progress & Agreement -->
+      <fieldset>
+        <legend>Finalize</legend>
+        <div class="form-row">
+          <label for="profileProgress">Profile Completion</label>
+          <progress id="profileProgress" value="30" max="100">30%</progress>
+        </div>
+        <div class="form-row">
+          <label><input type="checkbox" name="agree" required> I agree to Terms & Conditions</label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <input class="btn btn-secondary" type="reset" value="Reset">
+        <input class="btn btn-primary" type="submit" value="Submit">
+      </div>
+    </form>
+
+    <footer>
+      <p>&copy; 2025 Gym Registration Demo</p>
+    </footer>
+  </div>
+</body>
+</html>
